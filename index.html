@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería La Plaza · Marbella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #ea580c;
+    --orange-light: #fb923c;
+    --orange-bg: #fff7ed;
+    --black: #0f0f0f;
+    --gray-dark: #374151;
+    --gray-mid: #6b7280;
+    --gray-light: #f9fafb;
+    --gray-border: #e5e7eb;
+    --white: #ffffff;
+    --brick-1: rgba(180,110,60,0.07);
+    --brick-2: rgba(160,90,50,0.05);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; line-height: 1.6; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    animation: slideDown 0.5s ease;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 40px; height: 40px; background: var(--orange); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .nav-logo-icon i { color: #fff; font-size: 20px; }
+  .nav-logo-text p:first-child { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--black); line-height: 1.1; }
+  .nav-logo-text p:last-child { font-size: 11px; color: var(--gray-mid); letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-dark); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: #fff; border: none; border-radius: 50px;
+    padding: 10px 22px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 7px; transition: all 0.2s;
+    text-decoration: none; animation: pulse-glow 2.5s infinite;
+  }
+  .nav-cta:hover { background: #c2410c; transform: scale(1.03); }
+  .nav-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .mobile-menu {
+    display: none; background: #fff; border-top: 1px solid var(--gray-border);
+    padding: 16px 24px 20px; flex-direction: column; gap: 14px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 15px; font-weight: 500; color: var(--gray-dark); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--gray-border); }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 92vh; display: flex; align-items: center;
+    background-color: #fdfaf7;
+        background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 22px, var(--brick-1) 22px, var(--brick-1) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 44px, var(--brick-2) 44px, var(--brick-2) 46px);
+  }
+  .hero-blob-1 {
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: rgba(234,88,12,0.06); pointer-events: none;
+  }
+  .hero-blob-2 {
+    position: absolute; bottom: -80px; left: -80px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: rgba(234,88,12,0.04); pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: 60px 24px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange-bg); color: #c2410c;
+    font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 50px;
+    border: 1px solid #fed7aa; margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 900; line-height: 1.08; color: var(--black);
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-h1 em { color: var(--orange); font-style: italic; }
+  .hero-desc {
+    font-size: 17px; color: var(--gray-dark); line-height: 1.7; margin-bottom: 36px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta-wrap { display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-mega {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: var(--orange); color: #fff; border: none; border-radius: 18px;
+    padding: 22px 32px; font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700;
+    cursor: pointer; width: 100%; letter-spacing: 0.3px;
+    transition: all 0.2s; animation: pulse-glow 2.5s infinite;
+    text-decoration: none;
+  }
+  .btn-mega:hover { background: #c2410c; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(234,88,12,0.35); }
+  .btn-mega i { font-size: 26px; }
+  .btn-secondary-cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; color: var(--black); border: 1.5px solid rgba(0,0,0,0.2);
+    border-radius: 14px; padding: 14px 24px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-secondary-cta:hover { background: var(--black); color: #fff; border-color: var(--black); }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; margin-top: 8px; }
+  .hero-chip {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.09);
+    border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 500; color: var(--gray-dark);
+  }
+  .hero-chip i { color: var(--orange); font-size: 16px; }
+
+  /* HERO RIGHT - visual block */
+  .hero-visual { position: relative; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-card-big {
+    background: var(--white); border-radius: 24px; border: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .hero-card-header { background: var(--black); padding: 28px 28px 0; }
+  .hero-card-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .hc-badge { background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 50px; letter-spacing: 0.5px; }
+  .hc-stars { display: flex; gap: 3px; }
+  .hc-stars i { color: #fbbf24; font-size: 14px; }
+  .hc-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .hc-sub { font-size: 13px; color: #9ca3af; padding-bottom: 20px; margin-top: 0px; }
+  .hero-card-body { padding: 24px 28px 28px; }
+  .hc-items { display: flex; flex-direction: column; gap: 14px; }
+  .hc-item { display: flex; align-items: center; gap: 14px; }
+  .hc-item-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hc-item-icon.orange { background: var(--orange-bg); }
+  .hc-item-icon.orange i { color: var(--orange); font-size: 20px; }
+  .hc-item-icon.black { background: #f3f4f6; }
+  .hc-item-icon.black i { color: var(--black); font-size: 20px; }
+  .hc-item-text p:first-child { font-size: 14px; font-weight: 600; color: var(--black); }
+  .hc-item-text p:last-child { font-size: 12px; color: var(--gray-mid); }
+  .hc-divider { height: 1px; background: var(--gray-border); margin: 4px 0; }
+  .hero-float-badge {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--orange); color: #fff; border-radius: 16px;
+    padding: 12px 18px; box-shadow: 0 8px 24px rgba(234,88,12,0.3);
+  }
+  .hero-float-badge p:first-child { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; line-height: 1; }
+  .hero-float-badge p:last-child { font-size: 11px; font-weight: 500; opacity: 0.85; }
+
+  /* ── STATS BAR ── */
+  .stats-bar { background: var(--black); padding: 24px 24px; }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--orange); }
+  .stat-label { font-size: 12px; color: #9ca3af; font-weight: 500; letter-spacing: 0.5px; margin-top: 2px; }
+  .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+
+  /* ── SECTIONS COMMON ── */
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+  .section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-mid); margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; color: var(--black); margin-bottom: 16px; line-height: 1.15; }
+  .section-desc { font-size: 16px; color: var(--gray-dark); max-width: 540px; line-height: 1.7; margin-bottom: 48px; }
+  .section-divider { width: 48px; height: 3px; background: var(--orange); border-radius: 2px; margin-bottom: 12px; }
+
+  /* ── ESPECIALIDADES ── */
+  .esp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .esp-card { background: var(--white); border-radius: 20px; border: 1px solid var(--gray-border); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .esp-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.09); }
+  .esp-card-top { padding: 28px 28px 0; }
+  .esp-icon { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .esp-icon.o { background: var(--orange); }
+  .esp-icon.b { background: var(--black); }
+  .esp-icon i { color: #fff; font-size: 26px; }
+  .esp-card-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+  .esp-card-desc { font-size: 14px; color: var(--gray-mid); line-height: 1.65; }
+  .esp-card-body { padding: 16px 28px 28px; }
+  .esp-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .esp-tag { font-size: 12px; background: var(--gray-light); color: var(--gray-dark); padding: 5px 12px; border-radius: 50px; font-weight: 500; }
+  .esp-card-accent { border-top: 3px solid var(--orange); }
+
+  /* ── ESENCIA ── */
+  .esencia-section {
+    background-color: #f5f0eb;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 22px, var(--brick-1) 22px, var(--brick-1) 24px),
+      repeating-linear-gradient(90deg, transparent, transparent 44px, var(--brick-2) 44px, var(--brick-2) 46px);
+  }
+  .esencia-inner {
+    max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  .esencia-card {
+    background: rgba(255,255,255,0.88); border-radius: 24px; padding: 40px;
+    border: 1px solid rgba(180,120,80,0.15);
+    backdrop-filter: blur(6px);
+  }
+  .esencia-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gray-border); border-radius: 16px; overflow: hidden; margin-top: 28px; }
+  .metric-box { background: var(--white); padding: 20px 16px; text-align: center; }
+  .metric-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--orange); }
+  .metric-lbl { font-size: 12px; color: var(--gray-mid); font-weight: 500; margin-top: 4px; }
+  .esencia-right { }
+  .esencia-quote {
+    font-family: 'Playfair Display', serif; font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 400; font-style: italic; color: var(--black); line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .esencia-quote em { color: var(--orange); font-style: normal; font-weight: 700; }
+  .esencia-body { font-size: 15px; color: var(--gray-dark); line-height: 1.75; margin-bottom: 28px; }
+  .esencia-features { display: flex; flex-direction: column; gap: 12px; }
+  .esencia-features .esencia-feat { display: flex; align-items: center; gap: 12px; }
+  .feat-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+  .esencia-feat span { font-size: 14px; font-weight: 500; color: var(--gray-dark); }
+
+  /* ── SOBRE NOSOTROS ── */
+  .nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .nosotros-team-card { position: relative; }
+  .nosotros-img-container {
+    background: var(--white); border-radius: 24px; border: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.06); padding: 12px;
+  }
+  .nosotros-img {
+    width: 100%; height: auto; min-height: 380px; object-fit: cover; 
+    border-radius: 16px; display: block; background: #e5e7eb;
+  }
+  .nosotros-float-tag {
+    position: absolute; bottom: -16px; left: -16px;
+    background: var(--black); color: #fff; border-radius: 16px;
+    padding: 14px 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nosotros-float-tag i { color: var(--orange); font-size: 20px; }
+  .nosotros-float-tag p { font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
+
+  /* ── UBICACIÓN ── */
+  .ubicacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .ubicacion-card {
+    background: var(--white); border-radius: 20px; border: 1px solid var(--gray-border); overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .ub-header { background: var(--black); padding: 24px 24px; display: flex; align-items: center; gap: 16px; }
+  .ub-header-icon { width: 48px; height: 48px; background: var(--orange); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ub-header-icon i { color: #fff; font-size: 22px; }
+  .ub-header-text p:first-child { font-weight: 600; font-size: 16px; color: #fff; }
+  .ub-header-text p:last-child { font-size: 13px; color: #9ca3af; margin-top: 2px; }
+  .ub-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .ub-row { display: flex; align-items: flex-start; gap: 14px; }
+  .ub-row-icon { width: 38px; height: 38px; background: var(--orange-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ub-row-icon i { color: var(--orange); font-size: 18px; }
+  .ub-row-text p:first-child { font-size: 14px; font-weight: 600; color: var(--black); }
+  .ub-row-text p:last-child { font-size: 13px; color: var(--gray-mid); margin-top: 2px; line-height: 1.5; }
+  .ub-sep { height: 1px; background: var(--gray-border); }
+  .btn-maps {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--orange); color: #fff; border: none; border-radius: 14px;
+    padding: 16px 24px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+    cursor: pointer; width: 100%; transition: all 0.2s; text-decoration: none; margin-top: 4px;
+  }
+  .btn-maps:hover { background: #c2410c; transform: translateY(-1px); }
+
+  /* horario table */
+  .horario-table { width: 100%; border-collapse: collapse; }
+  .horario-table tr td { padding: 8px 0; font-size: 14px; }
+  .horario-table tr td:first-child { color: var(--gray-dark); font-weight: 500; }
+  .horario-table tr td:last-child { color: var(--orange); font-weight: 600; text-align: right; }
+  .horario-table tr { border-bottom: 1px solid var(--gray-border); }
+  .horario-table tr:last-child { border-bottom: none; }
+
+  .horario-card { background: var(--white); border-radius: 20px; border: 1px solid var(--gray-border); padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .horario-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--black); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--black); padding: 64px 24px 32px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand { }
+  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-logo-icon { width: 44px; height: 44px; background: var(--orange); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .footer-logo-icon i { color: #fff; font-size: 22px; }
+  .footer-logo-text p:first-child { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #fff; }
+  .footer-logo-text p:last-child { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; }
+  .footer-desc { font-size: 14px; color: #9ca3af; line-height: 1.7; max-width: 300px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14px; color: #9ca3af; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+  .social-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06); color: #d1d5db; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px; padding: 11px 18px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .social-pill:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .social-pill i { font-size: 18px; }
+  .social-pill-call { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .social-pill-call:hover { background: #c2410c; border-color: #c2410c; }
+
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; color: #4b5563; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideDown { from { opacity:0; transform: translateY(-16px); } to { opacity:1; transform:none; } }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform:none; } }
+  @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(234,88,12,0.45); } 60% { box-shadow: 0 0 0 14px rgba(234,88,12,0); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { max-width: 480px; margin: 0 auto; }
+    .hero-h1 { font-size: 44px; }
+    .esp-grid { grid-template-columns: 1fr 1fr; }
+    .esencia-inner { grid-template-columns: 1fr; gap: 40px; }
+    .nosotros-grid { grid-template-columns: 1fr; gap: 40px; }
+    .nosotros-team-card { max-width: 500px; margin: 0 auto; width: 100%; }
+    .ubicacion-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-cta.desktop { display: none; }
+    .nav-menu-btn { display: block; }
+    .hero-inner { padding: 40px 20px 60px; }
+    .hero-h1 { font-size: 36px; }
+    .btn-mega { font-size: 18px; padding: 20px 24px; }
+    .esp-grid { grid-template-columns: 1fr; }
+    .stats-inner { gap: 12px; }
+    .stat-divider { display: none; }
+    .section-wrap { padding: 56px 20px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-social { flex-wrap: wrap; }
+    .esencia-card { padding: 28px 22px; }
+    .hero-float-badge { top: -8px; right: -8px; }
+    .nosotros-float-tag { left: -8px; bottom: -8px; }
+  }
+  @media (max-width: 480px) {
+    .hero-h1 { font-size: 30px; }
+    .btn-mega { font-size: 17px; }
+    .hero-chips { flex-direction: column; }
+    .esencia-metrics { grid-template-columns: 1fr 1fr; }
+    .esencia-metrics .metric-box:last-child { grid-column: 1/-1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <!-- <i class="ti ti-coffee"></i> -->
+        <img src="./logo la plaza.svg" style="width: 40px; height: 40px; padding: 6px;" alt="">
+    </div>
+      <div class="nav-logo-text">
+        <p>Cafetería La Plaza</p>
+        <p>Marbella</p>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#esencia">Nuestra esencia</a>
+      <a href="#nosotros">Sobre nosotros</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="./Carta_La_Plaza.pdf" class="nav-cta desktop">
+      <i class="ti ti-book-2"></i> Ver Carta
+    </a>
+    <button class="nav-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menú">
+      <i class="ti ti-menu-2" style="font-size:24px; color:#111;"></i>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#especialidades" onclick="document.getElementById('mobileMenu').classList.remove('open')">Especialidades</a>
+    <a href="#esencia" onclick="document.getElementById('mobileMenu').classList.remove('open')">Nuestra esencia</a>
+    <a href="#nosotros" onclick="document.getElementById('mobileMenu').classList.remove('open')">Sobre nosotros</a>
+    <a href="#ubicacion" onclick="document.getElementById('mobileMenu').classList.remove('open')">Ubicación</a>
+    <a href="#contacto" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contacto</a>
+    <a href="./Carta_La_Plaza.pdf" style="color:#ea580c; font-weight:700; border-bottom:none;">Ver Carta / Menú →</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <i class="ti ti-map-pin" style="font-size:14px;"></i>
+        Cafetería Premium · Marbella
+      </div>
+      <h1 class="hero-h1">
+        Pasión por el<br>
+        <em>buen sabor</em><br>
+        en un ambiente<br>único.
+      </h1>
+      <p class="hero-desc">Bocadillos gourmet, cafés de especialidad, dulces caseros y batidos artesanales. Todo con alma, todo con producto fresco, todo en el corazón de Marbella.</p>
+
+      <div class="hero-cta-wrap">
+        <a href="./Carta_La_Plaza.pdf" class="btn-mega">
+          <i class="ti ti-book-2"></i>
+          VER CARTA / MENÚ
+          <i class="ti ti-arrow-right"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/U6zSbtamNAYn8oaw8" class="btn-secondary-cta">
+          <i class="ti ti-map-pin" style="font-size:17px;"></i>
+          Cómo llegar · Plaza Doctor, Local 3
+        </a>
+      </div>
+
+      <div class="hero-chips">
+        <div class="hero-chip"><i class="ti ti-coffee"></i> Cafés de calidad</div>
+        <div class="hero-chip"><i class="ti ti-chef-hat"></i> Bocadillos gourmet</div>
+        <div class="hero-chip"><i class="ti ti-cake"></i> Dulces caseros</div>
+        <div class="hero-chip"><i class="ti ti-glass"></i> Batidos & zumos</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="position:relative;">
+        <div class="hero-float-badge">
+          <p>4.8 ★</p>
+          <p>Valoraciones</p>
+        </div>
+        <div class="hero-card-big">
+          <div class="hero-card-header">
+            <div class="hero-card-header-top">
+              <span class="hc-badge">CAFETERÍA LA PLAZA</span>
+              <div class="hc-stars">
+                <i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i>
+              </div>
+            </div>
+            <p class="hc-title">Lo mejor de cada día</p>
+            <p class="hc-sub">Ingredientes frescos · Elaboración propia</p>
+          </div>
+          <div class="hero-card-body">
+            <div class="hc-items">
+              <div class="hc-item">
+                <div class="hc-item-icon orange"><i class="ti ti-coffee"></i></div>
+                <div class="hc-item-text">
+                  <p>Café de especialidad</p>
+                  <p>Selección de origen, extracción perfecta</p>
+                </div>
+              </div>
+              <div class="hc-divider"></div>
+              <div class="hc-item">
+                <div class="hc-item-icon orange"><i class="ti ti-cake"></i></div>
+                <div class="hc-item-text">
+                  <p>Dulce casero</p>
+                  <p>Hecho esta mañana en nuestra cocina</p>
+                </div>
+              </div>
+              <div class="hc-divider"></div>
+              <div class="hc-item">
+                <div class="hc-item-icon black"><i class="ti ti-glass"></i></div>
+                <div class="hc-item-text">
+                  <p>Batido o zumo natural</p>
+                  <p>Personalizado a tu gusto</p>
+                </div>
+              </div>
+            </div>
+            <a href="./Carta_La_Plaza.pdf" class="btn-maps" style="margin-top:20px;">
+              <i class="ti ti-book-2" style="font-size:18px;"></i> Ver carta completa
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Producto fresco</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">4.8 ★</div>
+      <div class="stat-label">Google Reviews</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">+10</div>
+      <div class="stat-label">Años en Marbella</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">Especialidad en Bocadillos</div>
+      <div class="stat-label">Productos de Calidad</div>
+    </div>
+  </div>
+</div>
+
+<section id="especialidades">
+  <div class="section-wrap">
+    <div class="section-divider"></div>
+    <p class="section-label">Lo que nos hace especiales</p>
+    <h2 class="section-title">Nuestra Especialidad</h2>
+    <p class="section-desc">Cada producto es el resultado de una selección cuidadosa de ingredientes y una elaboración que prioriza el sabor auténtico.</p>
+    <div class="esp-grid">
+      <div class="esp-card esp-card-accent">
+        <div class="esp-card-top">
+          <div class="esp-icon o"><i class="ti ti-coffee"></i></div>
+          <p class="esp-card-title">Cafés & Zumos Naturales</p>
+          <p class="esp-card-desc">Granos de origen seleccionados, extraídos con precisión. Desde el espresso más intenso hasta batidos personalizados y zumos naturales recién exprimidos.</p>
+        </div>
+        <div class="esp-card-body">
+          <div class="esp-tags">
+            <span class="esp-tag">Espresso</span>
+            <span class="esp-tag">Cappuccino</span>
+            <span class="esp-tag">Café con leche</span>
+            <span class="esp-tag">Batidos artesanales</span>
+            <span class="esp-tag">Zumos naturales</span>
+          </div>
+        </div>
+      </div>
+      <div class="esp-card esp-card-accent">
+        <div class="esp-card-top">
+          <div class="esp-icon b"><i class="ti ti-chef-hat"></i></div>
+          <p class="esp-card-title">Bocadillos Gourmet</p>
+          <p class="esp-card-desc">Impresionantes bocadillos elaborados con pan artesano, embutidos ibéricos de calidad, verduras de temporada y salsas caseras. Una experiencia en cada mordisco.</p>
+        </div>
+        <div class="esp-card-body">
+          <div class="esp-tags">
+            <span class="esp-tag">Pan artesano</span>
+            <span class="esp-tag">Ibérico</span>
+            <span class="esp-tag">Vegetariano</span>
+            <span class="esp-tag">Ingredientes frescos</span>
+          </div>
+        </div>
+      </div>
+      <div class="esp-card esp-card-accent">
+        <div class="esp-card-top">
+          <div class="esp-icon o"><i class="ti ti-cake"></i></div>
+          <p class="esp-card-title">Dulces Caseros</p>
+          <p class="esp-card-desc">Elaboración propia cada mañana. Croissants, tartas, magdalenas y pasteles con recetas tradicionales y materias primas de la máxima calidad.</p>
+        </div>
+        <div class="esp-card-body">
+          <div class="esp-tags">
+            <span class="esp-tag">Croissants</span>
+            <span class="esp-tag">Tartas</span>
+            <span class="esp-tag">Napolitanas</span>
+            <span class="esp-tag">Tartaletas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="esencia-section" id="esencia">
+  <div class="esencia-inner">
+    <div>
+      <div class="esencia-card">
+        <div class="section-divider"></div>
+        <p class="section-label">Nuestro espacio</p>
+        <h2 class="section-title" style="font-size:clamp(24px,2.5vw,34px);">Nuestra Esencia</h2>
+        <p style="font-size:15px; color:#555; line-height:1.75; margin-bottom:20px;">Más que una cafetería. <strong style="color:#ea580c;">La Plaza</strong> es un espacio donde el ladrillo visto y la luz natural crean un ambiente cálido que invita a quedarse.</p>
+        <p style="font-size:14px; color:#666; line-height:1.75;">Nuestras paredes de ladrillo cuentan la historia del barrio. Cada rincón está pensado para que te relajes, te reconectes y disfrutes con calma de ingredientes frescos, producto local y elaboraciones auténticas.</p>
+        <div class="esencia-metrics">
+          <div class="metric-box">
+            <div class="metric-num">100%</div>
+            <div class="metric-lbl">Producto fresco</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">♥</div>
+            <div class="metric-lbl">Hecho con amor</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">+4.8★</div>
+            <div class="metric-lbl">Valoraciones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="esencia-right">
+      <p class="esencia-quote">"Un rincón donde el <em>sabor auténtico</em> se encuentra con el encanto del ladrillo y la calidez de Marbella."</p>
+      <p class="esencia-body">Fundada con la ilusión de crear un espacio diferente en el corazón de Marbella, La Plaza se ha convertido en el punto de encuentro de quienes valoran los pequeños placeres cotidianos: un café bien hecho, un bocadillo de calidad, un dulce recién salido del horno.</p>
+      <div class="esencia-features">
+        <div class="esencia-feat"><div class="feat-dot"></div><span>Ambiente rústico con paredes de ladrillo visto</span></div>
+        <div class="esencia-feat"><div class="feat-dot"></div><span>Ingredientes frescos seleccionados cada día</span></div>
+        <div class="esencia-feat"><div class="feat-dot"></div><span>Elaboración artesanal propia en nuestra cocina</span></div>
+        <div class="esencia-feat"><div class="feat-dot"></div><span>Ubicados en la encantadora Plaza Doctor de Marbella</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" style="background: var(--white);">
+  <div class="section-wrap">
+    <div class="section-divider"></div>
+    <p class="section-label">Quienes somos</p>
+    <h2 class="section-title">Sobre Nosotros</h2>
+    <p class="section-desc">Detrás de cada taza de café y cada sonrisa por la mañana, hay un equipo de profesionales comprometidos con ofrecerte el mejor servicio.</p>
+    
+    <div class="nosotros-grid">
+      <div>
+        <p style="font-size:16px; color:var(--gray-dark); margin-bottom:20px; line-height:1.8;">
+          Somos un proyecto familiar que nació con un objetivo claro: convertir los desayunos y meriendas en Marbella en un momento de pausa y disfrute real. Creemos firmemente que la prisa no se lleva bien con la buena cocina, por eso cuidamos cada detalle del proceso.
+        </p>
+        <p style="font-size:15px; color:var(--gray-mid); margin-bottom:28px; line-height:1.7;">
+          Nuestros camareros están formados para extraer lo mejor de cada grano de café, mientras nuestro equipo de cocina prepara los mejores bocadillos artesanales desde primera hora del día. Nos entusiasma lo que hacemos, y esa energía se respira en cada rincón de La Plaza.
+        </p>
+        <div class="esencia-features">
+          <div class="esencia-feat"><div class="feat-dot"></div><span>Atención cercana y detallista</span></div>
+          <div class="esencia-feat"><div class="feat-dot"></div><span>Baristas y profesionales apasionados</span></div>
+          <div class="esencia-feat"><div class="feat-dot"></div><span>Comprometidos con el comercio local de Marbella</span></div>
+        </div>
+      </div>
+      
+      <div class="nosotros-team-card">
+        <div class="nosotros-img-container">
+          <img src="https://carlosmansoperez.github.io/La-Plaza/img/Due%C3%B1os%20La%20Plaza.webp" alt="Equipo de Cafetería La Plaza" class="nosotros-img">
+        </div>
+        <div class="nosotros-float-tag">
+          <i class="ti ti-users"></i>
+          <p>Familia La Plaza</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion" style="background:#fafafa;">
+  <div class="section-wrap">
+    <div class="section-divider"></div>
+    <p class="section-label">Encuéntranos</p>
+    <h2 class="section-title">Ubicación & Horario</h2>
+    <p class="section-desc">Estamos en el corazón de Marbella, fácil de encontrar y todavía más fácil de querer.</p>
+    <div class="ubicacion-grid">
+      <div class="ubicacion-card">
+        <div class="ub-header">
+          <div class="ub-header-icon"><i class="ti ti-map-pin"></i></div>
+          <div class="ub-header-text">
+            <p>Plaza Doctor, C. López Ibor, Local 3</p>
+            <p>Marbella, Málaga</p>
+          </div>
+        </div>
+        <div class="ub-body">
+          <div class="ub-row">
+            <div class="ub-row-icon"><i class="ti ti-phone"></i></div>
+            <div class="ub-row-text">
+              <p>Teléfono</p>
+              <p>951 05 71 55</p>
+            </div>
+          </div>
+          <div class="ub-sep"></div>
+          <div class="ub-row">
+            <div class="ub-row-icon"><i class="ti ti-parking"></i></div>
+            <div class="ub-row-text">
+              <p>Aparcamiento</p>
+              <p>Zona con fácil aparcamiento</p>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/U6zSbtamNAYn8oaw8" target="_blank" class="btn-maps">
+            <i class="ti ti-navigation" style="font-size:18px;"></i>
+            Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+      <div class="horario-card">
+        <h3>Horario de apertura</h3>
+        <table class="horario-table">
+          <tr><td>Lunes</td><td>7:30 - 13:30  |  17:00 - 20:30</td></tr>
+          <tr><td>Martes</td><td>7:30 - 13:30  |  17:00 - 20:30</td></tr>
+          <tr><td>Miércoles</td><td>7:30 - 13:30  |  17:00 - 20:30</td></tr>
+          <tr><td>Jueves</td><td>7:30 - 13:30  |  17:00 - 20:30</td></tr>
+          <tr><td>Viernes</td><td>7:30 - 13:30  |  17:00 - 20:30</td></tr>
+          <tr><td>Sábado</td><td>CERRADO</td></tr>
+          <tr><td>Domingo</td><td>7:30 - 13:30</td></tr>
+        </table>
+        <div style="background:#fff7ed; border-radius:12px; padding:16px; margin-top:20px; display:flex; gap:12px; align-items:flex-start;">
+          <i class="ti ti-info-circle" style="color:#ea580c; font-size:20px; flex-shrink:0; margin-top:2px;"></i>
+          <p style="font-size:13px; color:#7c2d12; line-height:1.6;">Los horarios pueden variar en festivos. Te recomendamos llamarnos antes si vienes en día especial.</p>
+        </div>
+        <a href="tel:951057155" class="btn-maps" style="background:#111; margin-top:16px;">
+          <i class="ti ti-phone" style="font-size:18px;"></i>
+          Llamar · 951 05 71 55
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACTO -->
+<footer id="contacto">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <!-- <i class="ti ti-coffee"></i> -->
+            <img src="./logo la plaza.svg" style="width: 40px; height: 40px; padding: 6px;" alt="">
+        </div>
+          <div class="footer-logo-text">
+            <p>Cafetería La Plaza</p>
+            <p>Marbella</p>
+          </div>
+        </div>
+        <p class="footer-desc">Una cafetería con sabores auténticos en el corazón de Marbella. Café, bocadillos gourmet y dulces caseros elaborados cada día con pasión.</p>
+        <div class="footer-social">
+          <a href="tel:951057155" class="social-pill social-pill-call">
+            <i class="ti ti-phone"></i> Llamar ahora
+          </a>
+          <a href="https://instagram.com/cafeteria_la_plaza" target="_blank" class="social-pill">
+            <i class="ti ti-brand-instagram" style="color:#f472b6;"></i> Instagram
+          </a>
+          <a href="https://www.facebook.com/laplazamarbella/?locale=es_LA" target="_blank" class="social-pill">
+            <i class="ti ti-brand-facebook" style="color:#60a5fa;"></i> Facebook
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#esencia">Nuestra esencia</a>
+        <a href="#ubicacion">Ubicación</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contacto</h4>
+        <a href="tel:951057155"><i class="ti ti-phone" style="margin-right:6px; font-size:14px;"></i>951 05 71 55</a>
+        <a href="https://maps.app.goo.gl/U6zSbtamNAYn8oaw8"><i class="ti ti-map-pin" style="margin-right:6px; font-size:14px;"></i>C. López Ibor, Local 3, Marbella</a>
+        <a href="https://instagram.com/cafeteria_la_plaza" target="_blank"><i class="ti ti-brand-instagram" style="margin-right:6px; font-size:14px;"></i>@cafeteria_la_plaza</a>
+                <a href="https://www.facebook.com/laplazamarbella/?locale=es_LA" target="_blank"><i class="ti ti-brand-facebook" style="margin-right:6px; font-size:14px;"></i>@cafeteria_la_plaza</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Cafetería La Plaza · Todos los derechos reservados</p>
+      <p>Hecho por <a style="color: gray; text-decoration: none;" href="https://carlosmanso.es">carlosmanso.es</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
